@@ -1,0 +1,282 @@
+.timeline-view {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.timeline-header h2 {
+  font-size: 2rem;
+  color: #333;
+}
+
+.date-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.date-controls button {
+  padding: 0.5rem 1rem;
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.date-controls button:hover:not(:disabled) {
+  border-color: #667eea;
+  color: #667eea;
+}
+
+.date-controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.date-controls input[type="date"] {
+  padding: 0.5rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.timeline-container {
+  display: flex;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.timeline-sidebar {
+  min-width: 200px;
+  border-right: 2px solid #e0e0e0;
+  background: #f9fafb;
+}
+
+.timeline-header-cell {
+  padding: 1rem;
+  font-weight: 600;
+  color: #333;
+  border-bottom: 2px solid #e0e0e0;
+  background: white;
+}
+
+.timeline-room-cell {
+  padding: 1rem;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.room-name {
+  font-weight: 600;
+  color: #333;
+}
+
+.room-status-badge {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  width: fit-content;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.room-status-badge[data-status="available"] {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.room-status-badge[data-status="booked"] {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.room-status-badge[data-status="occupied"] {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.timeline-content {
+  flex: 1;
+  overflow-x: auto;
+  min-width: 1200px;
+}
+
+.timeline-time-header {
+  display: flex;
+  border-bottom: 2px solid #e0e0e0;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.time-header-cell {
+  flex: 1;
+  min-width: 50px;
+  padding: 0.75rem 0.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #666;
+  border-right: 1px solid #e0e0e0;
+}
+
+.timeline-rows {
+  position: relative;
+}
+
+.timeline-row {
+  display: flex;
+  border-bottom: 1px solid #e0e0e0;
+  position: relative;
+  min-height: 80px;
+}
+
+.timeline-cell {
+  flex: 1;
+  min-width: 50px;
+  border-right: 1px solid #f0f0f0;
+}
+
+.booking-block {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  background: #667eea;
+  color: white;
+  border-radius: 6px;
+  padding: 0.5rem;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  z-index: 5;
+  min-width: 100px;
+}
+
+.booking-block:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  z-index: 6;
+}
+
+.booking-block.upcoming {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.booking-block.ongoing {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.booking-block.finished {
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  opacity: 0.7;
+}
+
+.booking-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+}
+
+.booking-user {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.booking-time {
+  font-size: 0.7rem;
+  opacity: 0.9;
+}
+
+.booking-description {
+  font-size: 0.65rem;
+  opacity: 0.8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.booking-checkin {
+  font-size: 0.65rem;
+  font-weight: 600;
+  margin-top: 0.25rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.timeline-legend {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.legend-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+}
+
+.legend-color.upcoming {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.legend-color.ongoing {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.legend-color.finished {
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: 3rem;
+  font-size: 1.2rem;
+  color: #666;
+}
+
+.error {
+  color: #c33;
+}
+
+@media (max-width: 768px) {
+  .timeline-container {
+    flex-direction: column;
+  }
+
+  .timeline-sidebar {
+    min-width: 100%;
+  }
+
+  .timeline-content {
+    min-width: 100%;
+  }
+}
